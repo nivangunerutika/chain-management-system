@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+</head>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<body>
+<body>
+<body>
+<div class="container">
+<h2>Chain Dashboard</h2>
+
+<a href="/add" class="btn">Add Company</a>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Company</th>
+        <th>GST</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="chain : ${chains}">
+        <td th:text="${chain.chainId}"></td>
+        <td th:text="${chain.companyName}"></td>
+        <td th:text="${chain.gstNo}"></td>
+        <td>
+            <a th:href="@{'/delete/' + ${chain.chainId}}" class="btn">Delete</a>
+        </td>
+    </tr>
+</table>
+</div>
+</body>
+</body>
+</html>
